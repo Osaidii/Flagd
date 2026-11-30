@@ -1,20 +1,217 @@
 [gd_scene format=3 uid="uid://xiwcw4ptloj7"]
 
 [ext_resource type="Script" uid="uid://bj036ei1co418" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="FontFile" uid="uid://dy024if11mdts" path="res://assets/Font.ttf" id="2_ekxnf"]
+
+[sub_resource type="Animation" id="Animation_ekxnf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Animations/Temp Settings Error:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(100, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Animations/Temp Settings Error:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Animations/Temp Settings Error:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_wu84c"]
+resource_name = "no server"
+length = 1.5666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Animations/No Server Error:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(195, 100), Vector2(195, 700)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Animations/No Server Error:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.5666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Animations/No Server Error:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_bqqt6"]
+resource_name = "settings"
+length = 1.5666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Animations/Temp Settings Error:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(103.95, 100), Vector2(100, 700)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Animations/Temp Settings Error:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.5666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Animations/Temp Settings Error:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wu84c"]
+_data = {
+&"RESET": SubResource("Animation_ekxnf"),
+&"no server": SubResource("Animation_wu84c"),
+&"settings": SubResource("Animation_bqqt6")
+}
 
 [node name="Main Menu" type="Control" unique_id=1143150088]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_l6cm7")
 
-[node name="Matchmaking" type="Button" parent="." unique_id=1058351999]
-unique_name_in_owner = true
+[node name="Background" type="ColorRect" parent="." unique_id=851048177]
 layout_mode = 0
-offset_left = 375.0
-offset_top = 275.0
-offset_right = 747.0
-offset_bottom = 352.0
-theme_override_font_sizes/font_size = 38
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(6.738305e-07, 0.5949073, 0.7506277, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1280956901]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 114.0
+offset_right = 1000.0
+offset_bottom = 377.0
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 286
+text = "Flagd"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=249941015]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 374.0
+offset_right = 900.0
+offset_bottom = 587.0
+alignment = 1
+
+[node name="Mathcmaking" type="Button" parent="Buttons" unique_id=1058351999]
+unique_name_in_owner = true
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../Settings")
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 50
 text = "matchmakong"
 
-[connection signal="pressed" from="Matchmaking" to="." method="_on_matchmaking_pressed"]
+[node name="Settings" type="Button" parent="Buttons" unique_id=265904807]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Mathcmaking")
+focus_neighbor_bottom = NodePath("../Quit")
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 50
+text = "Settings	"
+
+[node name="Quit" type="Button" parent="Buttons" unique_id=253101649]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Settings")
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 50
+text = "Quit"
+
+[node name="Animations" type="AnimationPlayer" parent="." unique_id=2000733313]
+libraries/ = SubResource("AnimationLibrary_wu84c")
+
+[node name="Temp Settings Error" type="Label" parent="Animations" unique_id=833887283]
+visible = false
+offset_left = 100.0
+offset_right = 1180.0
+offset_bottom = 61.00006
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 65
+text = "I dont really have any settings, peace"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="No Server Error" type="Label" parent="Animations" unique_id=1982648772]
+visible = false
+self_modulate = Color(1, 0, 0, 1)
+offset_left = 195.0
+offset_top = 100.0
+offset_right = 1085.0
+offset_bottom = 161.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 65
+text = "No Server Available, Try Later"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Buttons/Mathcmaking" to="." method="_on_matchmaking_pressed"]
+[connection signal="pressed" from="Buttons/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Buttons/Quit" to="." method="_on_quit_pressed"]

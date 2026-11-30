@@ -7,22 +7,17 @@ extends Control
 @onready var camera: Camera2D = %Camera
 
 const FILES_MISSING = preload("uid://b5unk6re2a6ax") as PackedScene
+const MAIN_MENU = preload("uid://xiwcw4ptloj7") as PackedScene
+
 const COUNTRIES = "res://storage/countries.json"
 const FLAGS = "res://assets/flags/"
 
 var countries_json: Dictionary
 var current_country_code: String
+var codes_list: Array
 
-func validate_files() -> void: 
-	if not FileAccess.file_exists(str(COUNTRIES)):
-		printerr("File not found: " + str(COUNTRIES))
-		get_tree().change_scene_to_packed(FILES_MISSING)
-	elif not DirAccess.dir_exists_absolute(FLAGS):
-		printerr("Directory not found: " + str(FLAGS))
-		get_tree().change_scene_to_packed(FILES_MISSING)
-	if DirAccess.get_files_at(FLAGS).size() != 508:
-		printerr("Flag Files Missing")
-		get_tree().change_scene_to_packed(FILES_MISSING)
+signal opponent_left
+signal list_recieved(list: Array)
 
 func load_json() -> Dictionary:
 	var file = FileAccess.open(COUNTRIES, FileAccess.READ)
@@ -31,7 +26,6 @@ func load_json() -> Dictionary:
 	var json = JSON.new()
 	var error = json.parse(json_string)
 	if error != OK:
-		printerr("JSON Parse Error: " + json.get_error_message() + " at line " + str(json.get_error_line()))
 		get_tree().change_scene_to_packed(FILES_MISSING)
 		return {}
 	return json.data
@@ -48,7 +42,6 @@ func load_flag(country_code) -> void:
 	flag_name.text = ""
 
 func check_answer(answer: String, country_code: String) -> bool:
-	print(answer, country_code)
 	var correct_answers := []
 	if not countries_json["countries"].has(country_code):
 		return false
@@ -85,12 +78,14 @@ func random_country_code(exclude: String = "") -> String:
 	return codes.pick_random()
 
 func _ready() -> void:
-	pass
+	list_recieved.connect(_list_recieved)
+	opponent_left.connect(_opponent_left)
 
-func ask_server_for_list() -> Array:
-	var codes := []
-	NetworkHandler.send_to_server("request_codes", [])
-	return await codes
+func _opponent_left() -> void:
+	get_tree().change_scene_to_packed(MAIN_MENU)
+
+func _list_recieved(codes: Array) -> void:
+	codes_list = codes
 
 func _on_answer_submitted(new_text: String) -> void:
 	if !NetworkHandler.CONNECTED:

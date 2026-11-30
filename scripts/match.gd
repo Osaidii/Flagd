@@ -5,6 +5,8 @@ extends Control
 @onready var text_bg: ColorRect = %Zone
 @onready var flag_name: Label = %"Flag Name"
 @onready var camera: Camera2D = %Camera
+@onready var menu_anims: AnimationPlayer = $"Menu Anims"
+@onready var waiting_for_opponent: Label = $"Waiting for Opponent"
 
 const FILES_MISSING = preload("uid://b5unk6re2a6ax") as PackedScene
 const MAIN_MENU = preload("uid://xiwcw4ptloj7") as PackedScene
@@ -15,6 +17,7 @@ const FLAGS = "res://assets/flags/"
 var countries_json: Dictionary
 var current_country_code: String
 var codes_list: Array
+var started := false
 
 signal opponent_left
 signal list_recieved(list: Array)
@@ -77,15 +80,37 @@ func random_country_code(exclude: String = "") -> String:
 		return ""
 	return codes.pick_random()
 
+func start_match() -> void:
+	waiting_for_opponent.text = "Match starting in ..."
+	await get_tree().create_timer(2.0).timeout
+	waiting_for_opponent.text = "3"
+	await get_tree().create_timer(1.0).timeout
+	waiting_for_opponent.text = "2"
+	await get_tree().create_timer(1.0).timeout
+	waiting_for_opponent.text = "1"
+	await get_tree().create_timer(1.0).timeout
+	started = true
+
 func _ready() -> void:
 	list_recieved.connect(_list_recieved)
 	opponent_left.connect(_opponent_left)
+	await get_tree().create_timer(1.0).timeout
+	Transition.black_off()
+	await get_tree().create_timer(1.5).timeout
+	menu_anims.play("load scene")
+	await get_tree().create_timer(1.0).timeout
+	NetworkHandler.send_to_server("match_ready", [])
+
+func _process(delta: float) -> void:
+	if started:
+		print(codes_list)
 
 func _opponent_left() -> void:
 	get_tree().change_scene_to_packed(MAIN_MENU)
 
 func _list_recieved(codes: Array) -> void:
 	codes_list = codes
+	start_match()
 
 func _on_answer_submitted(new_text: String) -> void:
 	if !NetworkHandler.CONNECTED:

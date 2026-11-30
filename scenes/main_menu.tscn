@@ -2,13 +2,130 @@
 
 [ext_resource type="Script" uid="uid://bj036ei1co418" path="res://scripts/main_menu.gd" id="1_l6cm7"]
 [ext_resource type="FontFile" uid="uid://dy024if11mdts" path="res://assets/Font.ttf" id="2_ekxnf"]
+[ext_resource type="Texture2D" uid="uid://dqi26lo3p5wec" path="res://assets/particles.png" id="3_bqqt6"]
+
+[sub_resource type="Animation" id="Animation_bqqt6"]
+resource_name = "no server"
+length = 1.5666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%Menu Anims/../Message Anims/No Server Error:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(195, 100), Vector2(195, 700)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%Menu Anims/../Message Anims/No Server Error:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.5666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("%Menu Anims/../Message Anims/No Server Error:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_tbmy8"]
+resource_name = "searching"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%Menu Anims/..")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.9999999, 2, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"update_searching_text"
+}, {
+"args": [],
+"method": &"update_searching_text"
+}, {
+"args": [],
+"method": &"update_searching_text"
+}, {
+"args": [],
+"method": &"update_searching_text"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_wu84c"]
+resource_name = "settings"
+length = 1.5666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%Menu Anims/../Message Anims/Temp Settings Error:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(103.95, 100), Vector2(100, 700)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%Menu Anims/../Message Anims/Temp Settings Error:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.5666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("%Menu Anims/../Message Anims/Temp Settings Error:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8ln24"]
+_data = {
+&"no server": SubResource("Animation_bqqt6"),
+&"searching": SubResource("Animation_tbmy8"),
+&"settings": SubResource("Animation_wu84c")
+}
 
 [sub_resource type="Animation" id="Animation_ekxnf"]
+resource_name = "RESET"
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Animations/Temp Settings Error:position")
+tracks/0/path = NodePath("Message Anims/Temp Settings Error:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -20,7 +137,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Animations/Temp Settings Error:self_modulate")
+tracks/1/path = NodePath("Message Anims/Temp Settings Error:self_modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -32,7 +149,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Animations/Temp Settings Error:visible")
+tracks/2/path = NodePath("Message Anims/Temp Settings Error:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -41,92 +158,274 @@ tracks/2/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Waiting Particles:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Buttons:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(380, 374)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Title:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(280, 114)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Searching:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(390, -100)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Cancel Container:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(420, 800)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Cancel Container/Cancel:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
-[sub_resource type="Animation" id="Animation_wu84c"]
-resource_name = "no server"
-length = 1.5666667
+[sub_resource type="Animation" id="Animation_rtw2f"]
+resource_name = "making to menu"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Animations/No Server Error:position")
-tracks/0/interp = 2
+tracks/0/path = NodePath("Waiting Particles:emitting")
+tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.5666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(195, 100), Vector2(195, 700)]
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Animations/No Server Error:self_modulate")
-tracks/1/interp = 1
+tracks/1/path = NodePath("Buttons:position")
+tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.7, 1.5666667),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 0, 0, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 0)]
+"values": [Vector2(1280, 374), Vector2(380, 374)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Animations/No Server Error:visible")
-tracks/2/interp = 1
+tracks/2/path = NodePath("Title:position")
+tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 1.5666667),
+"times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-700, 114), Vector2(280, 114)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Searching:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(390, 260), Vector2(390, -100)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Cancel Container:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(420, 370), Vector2(420, 800)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Cancel Container/Cancel:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true, false]
+"values": [false]
 }
 
-[sub_resource type="Animation" id="Animation_bqqt6"]
-resource_name = "settings"
-length = 1.5666667
+[sub_resource type="Animation" id="Animation_8ln24"]
+resource_name = "match found"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Animations/Temp Settings Error:position")
-tracks/0/interp = 2
+tracks/0/path = NodePath("Waiting Particles:emitting")
+tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.5666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(103.95, 100), Vector2(100, 700)]
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Animations/Temp Settings Error:self_modulate")
-tracks/1/interp = 1
+tracks/1/path = NodePath("Cancel Container:position")
+tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.7, 1.5666667),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 0, 0, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 0)]
+"values": [Vector2(420, 370), Vector2(420, 800)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Animations/Temp Settings Error:visible")
-tracks/2/interp = 1
+tracks/2/path = NodePath("Searching:position")
+tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 1.5666667),
+"times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(390, 260), Vector2(390, -100)]
+}
+
+[sub_resource type="Animation" id="Animation_oa1go"]
+resource_name = "menu to making"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Waiting Particles:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true, false]
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Buttons:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(380, 374), Vector2(1280, 374)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Title:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(280, 114), Vector2(-700, 114)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Searching:position")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(390, -100), Vector2(390, 260)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Cancel Container:position")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(420, 800), Vector2(420, 370)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Cancel Container/Cancel:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wu84c"]
 _data = {
 &"RESET": SubResource("Animation_ekxnf"),
-&"no server": SubResource("Animation_wu84c"),
-&"settings": SubResource("Animation_bqqt6")
+&"making to menu": SubResource("Animation_rtw2f"),
+&"match found": SubResource("Animation_8ln24"),
+&"menu to making": SubResource("Animation_oa1go")
 }
 
 [node name="Main Menu" type="Control" unique_id=1143150088]
@@ -156,13 +455,14 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 380.0
 offset_top = 374.0
-offset_right = 900.0
+offset_right = 899.999
 offset_bottom = 587.0
 alignment = 1
 
-[node name="Mathcmaking" type="Button" parent="Buttons" unique_id=1058351999]
+[node name="Matchmaking" type="Button" parent="Buttons" unique_id=1058351999]
 unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_left = NodePath(".")
 focus_neighbor_bottom = NodePath("../Settings")
 theme_override_fonts/font = ExtResource("2_ekxnf")
 theme_override_font_sizes/font_size = 50
@@ -170,7 +470,7 @@ text = "matchmakong"
 
 [node name="Settings" type="Button" parent="Buttons" unique_id=265904807]
 layout_mode = 2
-focus_neighbor_top = NodePath("../Mathcmaking")
+focus_neighbor_top = NodePath("../Matchmaking")
 focus_neighbor_bottom = NodePath("../Quit")
 theme_override_fonts/font = ExtResource("2_ekxnf")
 theme_override_font_sizes/font_size = 50
@@ -179,15 +479,61 @@ text = "Settings	"
 [node name="Quit" type="Button" parent="Buttons" unique_id=253101649]
 layout_mode = 2
 focus_neighbor_top = NodePath("../Settings")
+focus_neighbor_bottom = NodePath(".")
 theme_override_fonts/font = ExtResource("2_ekxnf")
 theme_override_font_sizes/font_size = 50
 text = "Quit"
 
-[node name="Animations" type="AnimationPlayer" parent="." unique_id=2000733313]
-libraries/ = SubResource("AnimationLibrary_wu84c")
+[node name="Waiting Particles" type="CPUParticles2D" parent="." unique_id=11539125]
+unique_name_in_owner = true
+position = Vector2(640, -50)
+emitting = false
+amount = 80
+texture = ExtResource("3_bqqt6")
+lifetime = 1.4
+speed_scale = 0.8
+randomness = 0.41
+emission_shape = 3
+emission_rect_extents = Vector2(640, 1)
+scale_amount_min = 0.1
+scale_amount_max = 0.5
 
-[node name="Temp Settings Error" type="Label" parent="Animations" unique_id=833887283]
+[node name="Searching" type="Label" parent="." unique_id=69015378]
+layout_mode = 0
+offset_left = 390.0
+offset_top = -100.0
+offset_right = 890.0
+offset_bottom = -3.0517578e-05
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 85
+text = "Searching"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cancel Container" type="VBoxContainer" parent="." unique_id=953614631]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 800.0
+offset_right = 859.99994
+offset_bottom = 899.99994
+
+[node name="Cancel" type="Button" parent="Cancel Container" unique_id=1869309294]
+unique_name_in_owner = true
+layout_mode = 2
+focus_neighbor_top = NodePath("../Settings")
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 50
+text = "Cancel Searching"
+
+[node name="Message Anims" type="AnimationPlayer" parent="." unique_id=1173593272]
+unique_name_in_owner = true
+root_node = NodePath("../Menu Anims")
+libraries/ = SubResource("AnimationLibrary_8ln24")
+
+[node name="Temp Settings Error" type="Label" parent="Message Anims" unique_id=833887283]
 visible = false
+modulate = Color(1, 1, 1, 0)
 offset_left = 100.0
 offset_right = 1180.0
 offset_bottom = 61.00006
@@ -198,8 +544,9 @@ text = "I dont really have any settings, peace"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="No Server Error" type="Label" parent="Animations" unique_id=1982648772]
+[node name="No Server Error" type="Label" parent="Message Anims" unique_id=1982648772]
 visible = false
+modulate = Color(1, 0, 0, 1)
 self_modulate = Color(1, 0, 0, 1)
 offset_left = 195.0
 offset_top = 100.0
@@ -212,6 +559,11 @@ text = "No Server Available, Try Later"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[connection signal="pressed" from="Buttons/Mathcmaking" to="." method="_on_matchmaking_pressed"]
+[node name="Menu Anims" type="AnimationPlayer" parent="." unique_id=2000733313]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_wu84c")
+
+[connection signal="pressed" from="Buttons/Matchmaking" to="." method="_on_matchmaking_pressed"]
 [connection signal="pressed" from="Buttons/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="Buttons/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Cancel Container/Cancel" to="." method="_on_cancel_pressed"]

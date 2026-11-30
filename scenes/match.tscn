@@ -13,6 +13,90 @@ corner_radius_bottom_left = 20
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t0cgm"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
+[sub_resource type="Animation" id="Animation_5rc6j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Name Zone:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-400, 32)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Answering Zone:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1280, 409)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Waiting for Opponent:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(250, 187.97)]
+}
+
+[sub_resource type="Animation" id="Animation_su80s"]
+resource_name = "load scene"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Name Zone:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-400, 32), Vector2(440, 32)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Answering Zone:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1280, 409), Vector2(355, 409)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Waiting for Opponent:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(250, -100), Vector2(250, 200)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dtxuj"]
+_data = {
+&"RESET": SubResource("Animation_5rc6j"),
+&"load scene": SubResource("Animation_su80s")
+}
+
 [node name="Match" type="Control" unique_id=1292246568]
 layout_mode = 3
 anchors_preset = 0
@@ -45,9 +129,9 @@ stretch_mode = 5
 [node name="Name Zone" type="Control" parent="." unique_id=228440992]
 clip_children = 1
 anchors_preset = 0
-offset_left = 440.0
+offset_left = -400.0
 offset_top = 32.0
-offset_right = 840.0
+offset_right = -0.00012207031
 offset_bottom = 92.0
 
 [node name="Box" type="Panel" parent="Name Zone" unique_id=1008132629]
@@ -84,9 +168,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Answering Zone" type="Control" parent="." unique_id=1616491667]
 anchors_preset = 0
-offset_left = 355.0
+offset_left = 1280.0
 offset_top = 409.0
-offset_right = 925.0
+offset_right = 1850.0
 offset_bottom = 489.0
 
 [node name="Outline" type="Panel" parent="Answering Zone" unique_id=1520383165]
@@ -151,5 +235,19 @@ caret_blink_interval = 0.5
 unique_name_in_owner = true
 position = Vector2(640, 360)
 script = ExtResource("4_su80s")
+
+[node name="Menu Anims" type="AnimationPlayer" parent="." unique_id=2047936152]
+libraries/ = SubResource("AnimationLibrary_dtxuj")
+
+[node name="Waiting for Opponent" type="Label" parent="." unique_id=2004749693]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 187.97
+offset_right = 1030.0
+offset_bottom = 287.97
+theme_override_fonts/font = ExtResource("3_5rc6j")
+theme_override_font_sizes/font_size = 86
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="text_submitted" from="Answering Zone/Center/Text Input" to="." method="_on_answer_submitted"]
